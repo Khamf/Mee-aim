@@ -1,0 +1,57 @@
+local plr = game.Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.ResetOnSpawn = false
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local nut = Instance.new("TextButton")
+nut.Size = UDim2.fromOffset(110, 36)
+nut.Position = UDim2.new(0, 16, 0.5, 0)
+nut.Font = Enum.Font.GothamBold
+nut.TextSize = 14
+nut.TextColor3 = Color3.fromRGB(255, 255, 255)
+nut.BorderSizePixel = 0
+nut.AutoButtonColor = true
+nut.Parent = gui
+
+Instance.new("UICorner", nut).CornerRadius = UDim.new(1, 0)
+
+-- Viền nút
+local vien = Instance.new("UIStroke")
+vien.Thickness = 1.5
+vien.Color = Color3.fromRGB(180, 150, 255)
+vien.Transparency = 0.15
+vien.Parent = nut
+
+local bat = false
+
+local function capNhat()
+    nut.Text = bat and "⚡ NHANH: ON" or "⚡ NHANH: OFF"
+
+    if bat then
+        nut.BackgroundColor3 = Color3.fromRGB(0, 190, 145)
+        vien.Color = Color3.fromRGB(100, 255, 210)
+    else
+        nut.BackgroundColor3 = Color3.fromRGB(95, 55, 175)
+        vien.Color = Color3.fromRGB(190, 160, 255)
+    end
+
+    local hum = plr.Character and
+        plr.Character:FindFirstChildOfClass("Humanoid")
+
+    if hum then
+        hum.WalkSpeed = bat and 28 or 16
+    end
+end
+
+nut.Activated:Connect(function()
+    bat = not bat
+    capNhat()
+end)
+
+plr.CharacterAdded:Connect(function(c)
+    c:WaitForChild("Humanoid")
+    capNhat()
+end)
+
+capNhat()
